@@ -1,0 +1,190 @@
+.tree-table {
+  &-container {
+    position: relative;
+    width: 100%;
+  }
+
+  ::ng-deep {
+    .p-treetable {
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid #e5e7eb;
+      table-layout: fixed;
+      
+      table {
+        table-layout: fixed;
+        width: 100%;
+      }
+
+      .p-treetable-tbody > tr {
+        &:hover {
+          background-color: #cfe2ff; // Bootstrap blue-100
+        }
+
+        &.expanded-row {
+          background-color: #e7f1ff; // Bootstrap blue-50 (lighter)
+          
+          &:hover {
+            background-color: #cfe2ff; // Bootstrap blue-100
+          }
+        }
+      }
+
+      // Common styles for header and body cells
+      .p-treetable-thead > tr > th,
+      .p-treetable-tbody > tr > td {
+        padding: 0;
+        max-width: 0;
+        width: auto;
+      }
+
+      // Header specific styles
+      .p-treetable-thead > tr > th {
+        padding: 0 0.5rem;
+        min-height: 3rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        background: #f9fafb;
+        font-weight: 600;
+      }
+
+      // Body cell content styling
+      .cell-content {
+        padding: 0.75rem 0.5rem;
+        min-height: 3rem;
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 100%;
+      }
+
+      .name-cell {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 0.5rem;
+        min-height: 3rem;
+        width: 100%;
+        
+        .toggle-button-space {
+          width: 24px;
+          flex-shrink: 0;
+        }
+
+        .toggle-button {
+          background: none;
+          border: none;
+          cursor: pointer;
+          padding: 0;
+          width: 24px;
+          height: 24px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          span {
+            font-size: 12px;
+          }
+        }
+      }
+
+      .fullname-link {
+        color: #0066cc;
+        text-decoration: underline;
+        cursor: pointer;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+
+        &:hover {
+          color: #0052a3;
+        }
+      }
+
+      &-scrollable {
+        &-wrapper {
+          border-radius: 1rem;
+        }
+
+        &-view {
+          border-radius: 1rem;
+        }
+
+        &-header {
+          position: sticky !important;
+          top: 0;
+          z-index: 5;
+          background: #f9fafb;
+          box-shadow: 0 1px 0 #e5e7eb;
+
+          &-box {
+            overflow: hidden !important;
+            transition: padding-right 0.2s ease;
+          }
+
+          > table {
+            width: 100%;
+            min-width: 120rem;
+            table-layout: fixed;
+            border-collapse: collapse;
+          }
+        }
+
+        &-body > table {
+          width: 100%;
+          min-width: 120rem;
+          table-layout: fixed;
+          border-collapse: collapse;
+        }
+      }
+
+      thead th {
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #e5e7eb;
+        border-top: none;
+        border-bottom-width: 1px;
+        background-color: #f9fafb;
+      }
+
+      tbody {
+        td {
+          padding: 0.5rem 0.75rem;
+          border: 1px solid #e5e7eb !important;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          overflow: hidden;
+        }
+      }
+    }
+  }
+
+  &-status-chip {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    
+    &.active {
+      background-color: #20c997;
+      color: white;
+    }
+
+    &.inactive {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    &.suspended {
+      background-color: #ffc107;
+      color: white;
+    }
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10), 0 1.5px 4px rgba(0,0,0,0.08);
+  }
+}

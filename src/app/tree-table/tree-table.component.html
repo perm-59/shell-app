@@ -1,0 +1,83 @@
+<div class="tree-table">
+  <div class="tree-table-container">
+    <p-treeTable
+      #tableContainer
+      [value]="nodes"
+      [scrollable]="true"
+      [scrollHeight]="'40rem'"
+      [loading]="loading"
+      [tableStyle]="{ 'min-width': '120rem' }"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width: 18rem">
+            <div class="name-cell">
+              <div class="toggle-button-space"></div>
+              <span>ФИО</span>
+            </div>
+          </th>
+          <th style="width: 20rem">Эл. почта</th>
+          <th style="width: 12rem">Телефон</th>
+          <th style="width: 10rem">Агент</th>
+          <th style="width: 10rem">Статус</th>
+          <th style="width: 15rem">Регион</th>
+          <th style="width: 18rem">Подразделение</th>
+          <th style="width: 15rem">Холдинг</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+        <tr [class.expanded-row]="rowNode.node.expanded">
+          <td style="width: 18rem">
+            <div class="name-cell">
+              <div class="toggle-button-space">
+                @if (rowNode.node.children?.length) {
+                <button
+                  type="button"
+                  (click)="toggleNode(rowNode)"
+                  class="toggle-button"
+                >
+                  @if(!rowNode.node.expanded) {
+                  <span>▶</span>
+                  } @else {
+                  <span>▼</span>
+                  }
+                </button>
+                }
+              </div>
+              <a href="#" class="fullname-link">{{ rowData.fullName }}</a>
+            </div>
+          </td>
+          <td style="width: 20rem">
+            <div class="cell-content">{{ rowData.email }}</div>
+          </td>
+          <td style="width: 12rem">
+            <div class="cell-content">{{ rowData.phone }}</div>
+          </td>
+          <td style="width: 10rem">
+            <div class="cell-content">{{ rowData.agent }}</div>
+          </td>
+          <td style="width: 10rem">
+            <div class="cell-content">
+              <span
+                class="tree-table-status-chip"
+                [ngClass]="getStatusClass(rowData.status)"
+                >{{ rowData.status }}</span
+              >
+            </div>
+          </td>
+          <td style="width: 15rem">
+            <div class="cell-content">{{ rowData.region }}</div>
+          </td>
+          <td style="width: 18rem">
+            <div class="cell-content">{{ rowData.department }}</div>
+          </td>
+          <td style="width: 15rem">
+            <div class="cell-content">{{ rowData.holding }}</div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-treeTable>
+  </div>
+</div>
+ 
